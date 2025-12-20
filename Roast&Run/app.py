@@ -950,9 +950,9 @@ def confirm_order():
                     time_difference(item[2], time_formatted[:5])[0] == 0 and
                     time_difference(item[1], time_formatted[:5])[1] > 0):
                 barista_pool.append(item[0])
-    if len(barista_pool) == 0:
-        print('У вас не заполнен график на данный день, поэтому ошибка при формировании заказа!!!')
-        return redirect('/')
+    # if len(barista_pool) == 0:
+    #     print('У вас не заполнен график на данный день, поэтому ошибка при формировании заказа!!!')
+    #     return redirect('/')
     # Вставка данных в таблицу "personal order"
     # Для каждого объекта в корзине
     for item in session['basket']:
@@ -974,7 +974,8 @@ def confirm_order():
     session['basket'].clear()
     session.modified = True  # Пометить сессию как измененную
     # Добавляем заказ в таблицу заказов
-    values_orders = (final_formatted_date, 0, random.choice(barista_pool), session['username'])
+    values_orders = (final_formatted_date, 0, 1, session['username'])
+    # values_orders = (final_formatted_date, 0, random.choice(barista_pool), session['username'])
     cursor.execute('INSERT INTO orders (order_date, stars, barista_id, User_id) VALUES (?, ?, ?, ?)', values_orders)
     conn.commit()
     # запоминаем айди вставки
@@ -994,12 +995,15 @@ def home():
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if 'username' in session:
-        if session['role'] == 'user':
+        print(session)
+        if session.get('role') == 'user':
             return redirect(url_for('profilepage'))
-        elif session['role'] == 'barista':
+        elif session.get('role') == 'barista':
             return redirect(url_for('baristapage'))
-        elif session['role'] == 'admin':
+        elif session.get('role') == 'admin':
             return redirect(url_for('adminpage'))
+        else:
+            return redirect(url_for('profilepage'))
     print(session)
     error = None
     if request.method == 'POST':

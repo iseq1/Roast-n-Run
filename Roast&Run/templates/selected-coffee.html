@@ -66,14 +66,17 @@
                                 <ul class="breadcrumbs">
                                     {% if item['type'] == 'Весна-Лето 2024' %}
                                         <li class="breadcrumbs__item"><a href=/coffee-menu#category-47>Меню</a></li>
+                                        <li class="breadcrumbs__item -active">Лето-Осень 2025</li>
                                     {% elif item['type'] == 'Любимые напитки 2023' %}
                                         <li class="breadcrumbs__item"><a href=/coffee-menu#category-40>Меню</a></li>
+                                        <li class="breadcrumbs__item -active">Любимые напитки 2025</li>
                                     {% elif item['type'] == 'Авторские чаи' %}
                                         <li class="breadcrumbs__item"><a href=/coffee-menu#category-44>Меню</a></li>
+                                        <li class="breadcrumbs__item -active">{{ item['type'] }}</li>
                                     {% elif item['type'] == 'Классический кофе' %}
                                         <li class="breadcrumbs__item"><a href=/coffee-menu#category-1>Меню</a></li>
+                                        <li class="breadcrumbs__item -active">{{ item['type'] }}</li>
                                     {% endif %}
-                                    <li class="breadcrumbs__item -active">{{ item['type'] }}</li>
                                 </ul>
                                 <div class="drink-card__title">{{ item['name'] }}</div>
                                     <div class="drink-card__text">{{ item['description'] }}</div>

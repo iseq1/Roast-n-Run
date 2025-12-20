@@ -17,24 +17,24 @@
         <header class="header header-main">
             <div class="container">
                 <div class="header__inner">
-                    <a href="index.html" class="logo">
+                    <a href=/ class="logo">
                         <img src="../static/images/logo_all_black_small.svg" alt="" class="logo__img">
                     </a>
                     <nav class="menu">
                         <ul class="menu__list">
                             <li class="menu__list-item">
-                                <a href="#" class="menu__list-link">
+                                <a href=/aboutus class="menu__list-link">
                                     Компания
                                 </a>
                             </li>
                             <li class="menu__list-item">
-                                <a href="coffee-menu.html" class="menu__list-link">
+                                <a href=/coffee-menu class="menu__list-link">
                                     Меню
                                 </a>
                             </li>
                             <li class="menu__list-item">
-                                <a href="test.html" class="menu__list-link">
-                                    Что-то
+                                <a href=/specials class="menu__list-link">
+                                    Акции
                                 </a>
                             </li>
                             <li class="menu__list-item">
@@ -43,7 +43,7 @@
                                 </a>
                             </li>
                             <li class="menu__list-item">
-                                <a href="#" class="menu__list-link">
+                                <a href=/bartenders class="menu__list-link">
                                     Работа
                                 </a>
                             </li>
@@ -53,6 +53,7 @@
                     <a href=/login class="menu__list-link">
                         <img src="../static/images/profile-img.svg" alt="" class="profile-logo__img">
                     </a>
+
                 </div>
             </div>
         </header>
@@ -67,10 +68,10 @@
                             {% for item in json_data['coffee-menu-list'] %}
                             {% for key, value in item.items() %}
                             {% if key == 'Весна-Лето 2024' %}
-                            <a class="menu-links__item" href="#category-47">{{ key }}</a>
+                            <a class="menu-links__item" href="#category-47">Лето-Осень 2025</a>
                             {% endif %}
                             {% if key == 'Любимые напитки 2023' %}
-                             <a class="menu-links__item" href="#category-40">{{ key }}</a>
+                             <a class="menu-links__item" href="#category-40">Любимые напитки 2025</a>
                             {% endif %}
                             {% if key == 'Авторские чаи' %}
                             <a class="menu-links__item" href="#category-44">{{ key }}</a>
@@ -88,7 +89,7 @@
                         {% for key, value in item.items() %}
                         {% if key == 'Весна-Лето 2024' %}
                         <div class="block-drinks__item" id="category-47">
-                            <div class="block-drinks__item-title">{{key}}</div>
+                            <div class="block-drinks__item-title">Лето-Осень 2025</div>
                             <div class="block-drinks__item-wrap">
                                 {% for coffee in value %}
                                 <a class="drinks-item drinks-item_home" href=/coffee-menu/{{coffee['photo_path'][50:-4]}}>
@@ -101,7 +102,7 @@
                         {% endif %}
                         {% if key == 'Любимые напитки 2023' %}
                         <div class="block-drinks__item" id="category-40">
-                            <div class="block-drinks__item-title">{{key}}</div>
+                            <div class="block-drinks__item-title">Любимые напитки 2025</div>
                                 <div class="block-drinks__item-wrap">
                                     {% for coffee in value %}
                                     <a class="drinks-item drinks-item_home" href=/coffee-menu/{{coffee['photo_path'][45:-4]}}>
@@ -158,18 +159,13 @@
                             </p>
                         </li>
                         <li class="footer__menu-item">
-                            <a href="coffee-menu.html" class="footer__menu-link">
+                            <a href=/coffee-menu class="footer__menu-link">
                                 Кофе
                             </a>
                         </li>
                         <li class="footer__menu-item">
-                            <a href="specials.html" class="footer__menu-link">
+                            <a href=/specials class="footer__menu-link">
                                 Предложения
-                            </a>
-                        </li>
-                        <li class="footer__menu-item">
-                            <a href="#" class="footer__menu-link">
-                                Мерч
                             </a>
                         </li>
                     </ul>
@@ -185,12 +181,12 @@
                             </a>
                         </li>
                         <li class="footer__menu-item">
-                            <a href="faq.html" class="footer__menu-link">
+                            <a href=/faq class="footer__menu-link">
                                 FAQ
                             </a>
                         </li>
                         <li class="footer__menu-item">
-                            <a href="contact.html" class="footer__menu-link">
+                            <a href=/contact class="footer__menu-link">
                                 Связаться с нами
                             </a>
                         </li>
@@ -202,12 +198,12 @@
                             </p>
                         </li>
                         <li class="footer__menu-item">
-                            <a href="franchise.html" class="footer__menu-link">
+                            <a href="#" class="footer__menu-link">
                                 Франшиза
                             </a>
                         </li>
                         <li class="footer__menu-item">
-                            <a href="bartenders.html" class="footer__menu-link">
+                            <a href=/bartenders class="footer__menu-link">
                                 Бариста
                             </a>
                         </li>
@@ -219,12 +215,12 @@
                             </p>
                         </li>
                         <li class="footer__menu-item">
-                            <a href="aboutus.html" class="footer__menu-link">
+                            <a href=/aboutus class="footer__menu-link">
                                 О нас
                             </a>
                         </li>
                         <li class="footer__menu-item">
-                            <a href="#" class="footer__menu-link">
+                            <a href=# class="footer__menu-link">
                                 Команда
                             </a>
                         </li>
@@ -258,17 +254,17 @@
                 <nav style="padding-bottom: 25px;" class="copy__nav">
                     <ul class="copy__nav-list">
                         <li class="copy__nav-item">
-                            <a href="terms-of-service.html" class="copy__nav-link">
+                            <a href=/terms-of-service class="copy__nav-link">
                                 Условия использования
                             </a>
                         </li>
                         <li class="copy__nav-item">
-                            <a href="privacy-policy.html" class="copy__nav-link slide-out">
+                            <a href=/privacy-policy class="copy__nav-link slide-out">
                                 Политика конфиденциальности
                             </a>
                         </li>
                         <li class="copy__nav-item">
-                            <a href="cookies.html" class="copy__nav-link">
+                            <a href=/cookies class="copy__nav-link">
                                 Не продавайте мою личную информацию
                             </a>
                         </li>
